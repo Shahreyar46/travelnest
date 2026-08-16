@@ -15,7 +15,7 @@ add_filter( 'query_vars', 'add_query_vars_filter' );
  */
 function travelnest_package_archive( $query ) {
 
-    if ( ! $query->query_vars['destination'] )
+    if ( empty( $query->query_vars['destination'] ) )
         return $query;
 
     if ( $query->is_archive('travelnest-package') && $query->is_main_query() && !is_admin() ) {

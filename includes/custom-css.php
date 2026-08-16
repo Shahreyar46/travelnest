@@ -3,23 +3,39 @@
 function travelnestCustomStyling() {
 	$custom_style    = '';
     $travelnest_theme_options = get_option( 'travelnest_theme_options' );
+    if ( ! is_array( $travelnest_theme_options ) ) {
+        $travelnest_theme_options = array();
+    }
+
+    $typography_defaults = array(
+        'font-style'  => '',
+        'font-size'   => '',
+        'unit'        => '',
+        'line-height' => '',
+        'color'       => '',
+        'font-family' => '',
+        'font-weight' => '',
+    );
 
     /**** Breadcrumb Color ****/
-    $breadcrumb_bg_img = $travelnest_theme_options['breadcrumb_bg'];
-    $breadcrumb_enable = $travelnest_theme_options['breadcrumb_enable'];
-    $breadcrumb_typography = $travelnest_theme_options['breadcrumb_typography'];
+    $breadcrumb_bg_img = isset( $travelnest_theme_options['breadcrumb_bg'] ) ? $travelnest_theme_options['breadcrumb_bg'] : array();
+    $breadcrumb_enable = isset( $travelnest_theme_options['breadcrumb_enable'] ) ? $travelnest_theme_options['breadcrumb_enable'] : '';
+    $breadcrumb_typography = wp_parse_args( isset( $travelnest_theme_options['breadcrumb_typography'] ) ? $travelnest_theme_options['breadcrumb_typography'] : array(), $typography_defaults );
     /**** Header Menu Typography ****/
-    $header_menu_typography = $travelnest_theme_options['header_menu_typography'];
+    $header_menu_typography = wp_parse_args( isset( $travelnest_theme_options['header_menu_typography'] ) ? $travelnest_theme_options['header_menu_typography'] : array(), $typography_defaults );
     /**** Newsletter ****/
-    $newsletter_enable = $travelnest_theme_options['newsletter_enable'];
-    $newsletter_typography = $travelnest_theme_options['newsletter_typography'];
+    $newsletter_enable = isset( $travelnest_theme_options['newsletter_enable'] ) ? $travelnest_theme_options['newsletter_enable'] : '';
+    $newsletter_typography = wp_parse_args( isset( $travelnest_theme_options['newsletter_typography'] ) ? $travelnest_theme_options['newsletter_typography'] : array(), $typography_defaults );
 
     // COlor
-    $primary_color = $travelnest_theme_options['primary_color'];
-    $secondary_color = $travelnest_theme_options['secondary_color'];
+    $primary_color = isset( $travelnest_theme_options['primary_color'] ) ? $travelnest_theme_options['primary_color'] : '';
+    $secondary_color = isset( $travelnest_theme_options['secondary_color'] ) ? $travelnest_theme_options['secondary_color'] : '';
 
     /**** Footer ****/
-    $copyright_area_spacing = $travelnest_theme_options['copyright_area_spacing'];
+    $copyright_area_spacing = isset( $travelnest_theme_options['copyright_area_spacing'] ) ? $travelnest_theme_options['copyright_area_spacing'] : '';
+
+    $travelnest_theme_options['blog_description_typography'] = wp_parse_args( isset( $travelnest_theme_options['blog_description_typography'] ) ? $travelnest_theme_options['blog_description_typography'] : array(), $typography_defaults );
+    $travelnest_theme_options['blog_title_typography'] = wp_parse_args( isset( $travelnest_theme_options['blog_title_typography'] ) ? $travelnest_theme_options['blog_title_typography'] : array(), $typography_defaults );
    
 
 
@@ -52,7 +68,7 @@ function travelnestCustomStyling() {
         font-family: "'.$header_menu_typography['font-family'].'", sans-serif !important;
     }';
     $custom_style .= 'header .header-area .main-nav .main-nav-wrapper > ul > li > a{
-        padding: '.$travelnest_theme_options['header_menu_padding'].'px 0 !important;
+        padding: '.( $travelnest_theme_options['header_menu_padding'] ?? '' ).'px 0 !important;
     }';  
     
     if($newsletter_enable == 1){
@@ -66,10 +82,10 @@ function travelnestCustomStyling() {
     }
     if($copyright_area_spacing == 1){
         $custom_style .= '.footer-area .copyrigth-area{
-            padding: '.$travelnest_theme_options['copyright_area_top_bottom_spacing'].'px 0 !important;
+            padding: '.( $travelnest_theme_options['copyright_area_top_bottom_spacing'] ?? '' ).'px 0 !important;
         }';
     }
-    $custom_style .= '.footer-area{background: '.$travelnest_theme_options['footer_background_color'].' !important}';
+    $custom_style .= '.footer-area{background: '.( $travelnest_theme_options['footer_background_color'] ?? '' ).' !important}';
     
     $custom_style .= '.blog-details p{
         color: '.$travelnest_theme_options['blog_description_typography']['color'].' !important;
